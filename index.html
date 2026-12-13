@@ -21,6 +21,8 @@ dialog{border:none;border-radius:14px;width:min(960px,96vw);padding:14px}dialog:
 #msg{color:#b74122}#msg:not(:empty){padding:12px}#detail h2{margin-bottom:3px}#detail .scroll{margin-top:12px}#compare{margin-top:14px}
 @media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:100%}article{padding:14px}.logo{width:100%}nav{gap:6px}button,select{font-size:12px;padding:8px}.cards,.grid{gap:9px}.rank{grid-template-columns:40% 1fr 18%;padding:6px}h1{font-size:24px}}
 @media print{header,button,details,dialog{display:none}article{break-inside:avoid}.cards{grid-template-columns:repeat(2,1fr)}.scroll{overflow:visible}table{white-space:normal;font-size:10px}}
+.experiment{border-top:1px solid #d9e6ed;margin-top:10px;padding-top:12px;font-size:13px}.experiment label{font-weight:650}.experiment input{width:100%;accent-color:#008572;display:block;margin:10px 0}.experiment b{color:#007567}
+@media(max-width:550px){#detail .scroll:after,#compare:after{content:"Scroll horizontally for all columns →";display:block;color:#536a81;font-size:12px;margin-top:6px}}
 </style>
 <header><nav><b class="logo"><svg width="33" height="33" viewBox="0 0 32 32" aria-hidden="true"><path fill="#72e0c1" d="M2 5h28l-5 6H2zm0 9h20l-5 6H2zm0 9h12l-5 6H2z"/></svg>FreightLens</b>
 <button id="sim">Delay simulator</button><button id="load">Import CSV</button><input hidden id="file" type="file" accept=".csv"><button id="save">Export CSV</button><button class="primary" id="report">↓ Management report</button></nav></header>
@@ -28,7 +30,7 @@ dialog{border:none;border-radius:14px;width:min(960px,96vw);padding:14px}dialog:
 <div class="flex"><label>Target margin <select id="goal"><option>20%</option><option>25%</option><option>30%</option><option>35%</option><option selected>40%</option><option>45%</option><option>50%</option></select></label>
 <button id="reset">Reset demo</button></div></div>
 <div role="alert" id="msg"></div><div id="kpis" class="cards"></div>
-<div class="grid"><article><h2>Gross margin by project</h2><small id="legend"></small><div id="bars"></div></article><article id="detail" aria-live="polite"></article></div>
+<div class="grid"><article><h2>Gross margin by project</h2><small id="legend"></small><div id="bars"></div><div class="experiment"><label for="recovery" id="chosen"></label><input type="range" id="recovery" min="0" max="100" value="0"><div id="impact" aria-live="polite"></div></div></article><article id="detail" aria-live="polite"></article></div>
 <article><div class="title"><h2>Project comparison</h2><select aria-label="Sort projects" id="sort"><option value="margin">Lowest margin first</option><option value="profit">Highest profit first</option><option value="excess">Largest overruns first</option></select></div>
 <div class="scroll" id="compare"></div><div id="bridge" class="note"></div></article>
 <details><summary>CSV template, formulas and assumptions</summary>
@@ -110,6 +112,16 @@ function pick(id){
  selected=id
  const j=totals.jobs.find(x=>x.id===id)
  $('detail').innerHTML=breakdown(j)
+ const slider=$('recovery')
+ slider.disabled=!j.excess
+ slider.value=j.excess?50:0
+ slider.oninput=()=>{
+  const saved=Math.round(j.excess*Number(slider.value)/100)
+  const remaining=Math.max(0,j.gap-saved)
+  $('chosen').textContent=j.id+' · What if you recover '+slider.value+'% of overruns?'
+  $('impact').innerHTML=j.excess?'<b>'+money(saved)+' saved → '+pct((j.profit+saved)*100/j.revenue)+' margin</b> · '+(remaining?money(remaining)+' still needed':'Target met')+'<br>Portfolio margin would be '+pct((totals.profit+saved)*100/totals.revenue)+'. Actuals stay unchanged.':'No overruns to recover. Review pricing if below target.'
+ }
+ slider.oninput()
  document.querySelectorAll('.rank').forEach(b=>{b.classList.toggle('selected',b.dataset.job===id);b.setAttribute('aria-pressed',String(b.dataset.job===id))})
 }
 function render(){

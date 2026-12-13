@@ -21,6 +21,16 @@ function pick(id){
  selected=id
  const j=totals.jobs.find(x=>x.id===id)
  $('detail').innerHTML=breakdown(j)
+ const slider=$('recovery')
+ slider.disabled=!j.excess
+ slider.value=j.excess?50:0
+ slider.oninput=()=>{
+  const saved=Math.round(j.excess*Number(slider.value)/100)
+  const remaining=Math.max(0,j.gap-saved)
+  $('chosen').textContent=j.id+' · What if you recover '+slider.value+'% of overruns?'
+  $('impact').innerHTML=j.excess?'<b>'+money(saved)+' saved → '+pct((j.profit+saved)*100/j.revenue)+' margin</b> · '+(remaining?money(remaining)+' still needed':'Target met')+'<br>Portfolio margin would be '+pct((totals.profit+saved)*100/totals.revenue)+'. Actuals stay unchanged.':'No overruns to recover. Review pricing if below target.'
+ }
+ slider.oninput()
  document.querySelectorAll('.rank').forEach(b=>{b.classList.toggle('selected',b.dataset.job===id);b.setAttribute('aria-pressed',String(b.dataset.job===id))})
 }
 function render(){
