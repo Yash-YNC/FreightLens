@@ -1,0 +1,73 @@
+import os,tempfile
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+with sync_playwright() as p, tempfile.TemporaryDirectory() as folder:
+    browser=p.chromium.launch(executable_path=os.getenv('CHROME'))
+    for width in (1440,375):
+        page=browser.new_page(viewport=dict(width=width,height=1080))
+        page.set_default_timeout(3000)
+        errors=[]
+        page.on('pageerror',lambda e:errors.append(str(e)))
+        page.goto(Path('index.html').resolve().as_uri())
+        def txt(s):return page.locator(s).inner_text()
+        def click(s):page.locator(s).click()
+        def fit():assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        fit()
+        assert '₹33,00,000' in txt('#kpis') and '₹45,000' in txt('#detail')
+        if os.getenv('CAPTURE'):page.screenshot(path='/tmp/fl'+str(width)+'.png',full_page=True)
+        page.locator("#recovery").fill("50")
+        assert "₹37,000" in txt("#impact") and "39.4%" in txt("#impact") and "₹3,000" in txt("#impact")
+        page.locator("#recovery").fill("100")
+        assert "46.8%" in txt("#impact") and "Target met" in txt("#impact")
+        click('.rank[data-job="FL-107"]')
+        assert page.locator("#recovery").is_disabled()
+        click('.rank[data-job="FL-105"] span:first-child')
+        assert 'Target met' in txt('#detail')
+        page.select_option('#goal','50%')
+        assert 'To reach' in txt('#detail')
+        page.select_option('#sort','profit')
+        assert 'FL-108' in txt('#compare tbody tr:first-child')
+        page.select_option('#sort','excess')
+        click('#compare [data-job="FL-104"]')
+        assert 'FL-104' in txt('#detail')
+        click('#sim')
+        frame=page.frame_locator('iframe')
+        frame.get_by_label('Delay in days').fill('3')
+        assert '40.00%' in frame.locator('section').inner_text()
+        click('#closeSim')
+        click('summary')
+        def save(s):
+            with page.expect_download() as dl:click(s)
+            path=Path(folder)/dl.value.suggested_filename
+            dl.value.save_as(path)
+            return path
+        template=save('#template')
+        def upload(data):
+            with page.expect_file_chooser() as fc:click('#load')
+            fc.value.set_files(data)
+            page.wait_for_function("document.querySelector('#file').value===''")
+        custom=Path(folder)/'test.csv'
+        custom.write_text(template.read_text().splitlines()[0]+'\nZ1,"Pune, West",100,Fuel,60,70,120')
+        upload(custom)
+        assert '-20.0%' in txt('#kpis') and '₹140' in txt('#detail')
+        fit()
+        out=save('#save')
+        upload(out)
+        assert 'Pune, West' in txt('#detail')
+        custom.write_text('no,header')
+        upload(custom)
+        assert 'retained' in txt('#msg') and 'Z1' in txt('#detail')
+        upload(template)
+        assert '₹33,00,000' in txt('#kpis')
+        click('#reset')
+        assert '40%' in txt('#legend')
+        report=save('#report')
+        page.goto(report.as_uri())
+        assert page.locator('article h2').count()==6 and 'FL-107' in txt('main')
+        assert '₹33,00,000' in txt('main') and page.locator('script').count()==0
+        fit()
+        if os.getenv('CAPTURE') and width==1440:page.pdf(path='/tmp/report.pdf',format='A4',print_background=True)
+        assert not errors,errors
+        print(width,'dashboard, project selection, sort, target, simulator, uploads, downloads, report passed')
+        page.close()
+    browser.close()

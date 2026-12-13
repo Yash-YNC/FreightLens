@@ -22,3 +22,13 @@ These are reconstructed prompts for reviewers, not verbatim transcripts.
 
 ## Capabilities and tools
 Codex used local file inspection, shell commands, Git feature-branch commits, Node assertions, a simulated DOM and Python Playwright test authoring. No employer data, customer records, private prompts or credentials are needed.
+
+## Portfolio upgrade | local verification
+
+The earlier browser limitation was resolved with a separate Chromium 133 executable. The project uses fictional examples only. The participant requested a management dashboard, commercial versus budget versus actual analysis, CSV workflow, project comparison, overrun flags, reports and explainable recovery options. Codex inspected the simulator, ran its baseline tests, added portfolio tests before implementation and kept the original calculator isolated.
+
+- Plan and build: one portable index.html, no remote calls. Use integer INR, group by project, show gross overruns separately from savings and use a weighted margin.
+- Reproduce: the portfolio test initially failed on the missing module. The new slider test failed before adding the control. Both passed after implementation. A test expecting a 51% project to miss a 50% target was corrected to use the 42.5% project.
+- Review: FL-104 needs ₹40,000 lower costs at unchanged revenue, or ₹66,667 higher revenue at unchanged cost. Scenarios never write back to actuals. Category flags require human review.
+- Verify: seven quote assertions, simulated interface checks and 21 portfolio assertions passed. Python Playwright tested the calculator at 360 and 1280 pixels and the dashboard at 375 and 1440 pixels, including CSV rejection, export and reimport, custom loss data, selection, sorting, slider, targets, reset, simulator and report downloads. Local results do not certify the hosted workflow or other browser engines.
+- Document and ship: README provides a reproducible demo, formulas and setup. The local archive is a candidate for publication. The workflow builds the portable file, checks for drift and runs Node and browser suites.

@@ -1,5 +1,5 @@
 const vm=require('node:vm'),assert=require('node:assert/strict')
-const source=require('node:fs').readFileSync('index.html','utf8')
+const source=require('node:fs').readFileSync('simulator.html','utf8')
 const inputs=[500000,270000,10000,4,40].map(valueAsNumber=>({valueAsNumber}))
 const form={querySelectorAll:()=>inputs}, section={}, list={replaceChildren(){this.items=[]},append(b){this.items.push(b)}}
 const document={querySelector:s=>({form,section,'#options':list})[s],createElement:()=>({})}

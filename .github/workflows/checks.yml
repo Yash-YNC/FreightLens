@@ -7,10 +7,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: node test.js && node ui-test.js
+      - run: node build.js && git diff --exit-code index.html && node test.js && node ui-test.js && node portfolio-test.js
       - run: |
           python -m venv "$RUNNER_TEMP/browser"
           source "$RUNNER_TEMP/browser/bin/activate"
           pip install playwright==1.51.0
           python -m playwright install --with-deps chromium
           python browser_test.py
+          python dashboard_test.py

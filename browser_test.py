@@ -1,10 +1,11 @@
+import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 with sync_playwright() as p:
-    browser=p.chromium.launch()
+    browser=p.chromium.launch(executable_path=os.getenv('CHROME'))
     for width in (360,1280):
         page=browser.new_page(viewport=dict(width=width,height=900))
-        page.goto(Path('index.html').resolve().as_uri())
+        page.goto(Path('simulator.html').resolve().as_uri())
         output=page.locator('section')
         assert '38.00%' in output.inner_text()
         page.get_by_label('Delay in days').fill('3')

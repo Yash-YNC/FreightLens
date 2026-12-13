@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FreightLens · Margin review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f8;color:#132e43;font:14px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#102c40;color:white}nav,main{width:min(1220px,94%);margin:auto}
+nav,.flex,.title{display:flex;align-items:center;gap:10px;flex-wrap:wrap}nav{min-height:68px;padding:10px 0}
+.logo{font-size:22px;letter-spacing:-1px;margin-right:auto;display:flex;align-items:center;gap:9px}
+button,select,input{font:inherit;color:inherit}button,select{cursor:pointer;border:1px solid #d6e1e7;border-radius:8px;background:white;padding:8px 13px;font-weight:600}
+button:hover{box-shadow:0 0 0 2px #51baa9}nav button{background:#1c3d53;border-color:#355166;color:white}.primary{color:#093640;background:#72e0c1;border-color:transparent}
+main{padding:26px 0 50px}.title{justify-content:space-between;margin-bottom:18px}h1,h2,p{margin:0}h1{font-size:28px;letter-spacing:-1px}h2{font-size:17px;letter-spacing:-.4px}small,.muted,summary{color:#526c80;font-size:13px}
+.grid,.cards{display:grid;gap:16px;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);margin-bottom:16px}.cards{grid-template-columns:repeat(4,minmax(0,1fr))}
+article,details{background:white;border:1px solid #dfe7ed;border-radius:14px;padding:20px;min-width:0;overflow-wrap:anywhere}
+.cards b{display:block;font-size:clamp(19px,2vw,30px);letter-spacing:-.8px;margin:5px 0}.cards article:first-child{background:#14394e;color:white}.cards article:first-child small{color:#bde3ec}
+.bad{color:#b74122}.good{color:#007567}.tag{padding:4px 9px;border-radius:6px;background:#e4f5f0;color:#076b61;font-size:12px;font-weight:650}
+.rank{width:100%;display:grid;grid-template-columns:38% 1fr 16%;gap:8px;align-items:center;text-align:left;padding:9px;border:1px solid transparent;margin-top:4px;font-size:13px}
+.rank small{display:block;font-weight:400;font-size:12px}.rank span:last-child{text-align:right}.selected{background:#eef9f7;border-color:#88cabc}
+.track{height:10px;background:#e7eef2;border-radius:4px;position:relative}.track i{display:block;height:100%;border-radius:4px;background:#0b9687}.track i.warn{background:#e47e52}.track em{position:absolute;top:-4px;height:18px;border-left:2px dashed #29465d}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap}th,td{padding:9px 7px;text-align:right;border-bottom:1px solid #e7edf0}th:first-child,td:first-child{text-align:left}th{font-weight:550;color:#506e80;background:#f5f8fa}tfoot{font-weight:bold}
+.note{padding:14px 16px;background:#eaf7f4;border-radius:10px;margin-top:16px;line-height:1.65}.note b{color:#006c61}details{margin-top:16px}summary{cursor:pointer;font-weight:bold}details p{margin-top:9px}
+dialog{border:none;border-radius:14px;width:min(960px,96vw);padding:14px}dialog::backdrop{background:#102c4099}iframe{border:none;width:100%;height:76vh}
+#msg{color:#b74122}#msg:not(:empty){padding:12px}#detail h2{margin-bottom:3px}#detail .scroll{margin-top:12px}#compare{margin-top:14px}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:100%}article{padding:14px}.logo{width:100%}nav{gap:6px}button,select{font-size:12px;padding:8px}.cards,.grid{gap:9px}.rank{grid-template-columns:40% 1fr 18%;padding:6px}h1{font-size:24px}}
+@media print{header,button,details,dialog{display:none}article{break-inside:avoid}.cards{grid-template-columns:repeat(2,1fr)}.scroll{overflow:visible}table{white-space:normal;font-size:10px}}
+.experiment{border-top:1px solid #d9e6ed;margin-top:10px;padding-top:12px;font-size:13px}.experiment label{font-weight:650}.experiment input{width:100%;accent-color:#008572;display:block;margin:10px 0}.experiment b{color:#007567}
+@media(max-width:550px){#detail .scroll:after,#compare:after{content:"Scroll horizontally for all columns →";display:block;color:#536a81;font-size:12px;margin-top:6px}}
+</style>
+<header><nav><b class="logo"><svg width="33" height="33" viewBox="0 0 32 32" aria-hidden="true"><path fill="#72e0c1" d="M2 5h28l-5 6H2zm0 9h20l-5 6H2zm0 9h12l-5 6H2z"/></svg>FreightLens</b>
+<button id="sim">Delay simulator</button><button id="load">Import CSV</button><input hidden id="file" type="file" accept=".csv"><button id="save">Export CSV</button><button class="primary" id="report">↓ Management report</button></nav></header>
+<main><div class="title"><div><h1>Portfolio performance</h1><small id="source"></small></div>
+<div class="flex"><label>Target margin <select id="goal"><option>20%</option><option>25%</option><option>30%</option><option>35%</option><option selected>40%</option><option>45%</option><option>50%</option></select></label>
+<button id="reset">Reset demo</button></div></div>
+<div role="alert" id="msg"></div><div id="kpis" class="cards"></div>
+<div class="grid"><article><h2>Gross margin by project</h2><small id="legend"></small><div id="bars"></div><div class="experiment"><label for="recovery" id="chosen"></label><input type="range" id="recovery" min="0" max="100" value="0"><div id="impact" aria-live="polite"></div></div></article><article id="detail" aria-live="polite"></article></div>
+<article><div class="title"><h2>Project comparison</h2><select aria-label="Sort projects" id="sort"><option value="margin">Lowest margin first</option><option value="profit">Highest profit first</option><option value="excess">Largest overruns first</option></select></div>
+<div class="scroll" id="compare"></div><div id="bridge" class="note"></div></article>
+<details><summary>CSV template, formulas and assumptions</summary>
+<p><button id="template">Download example CSV</button> Use one row per project and cost category. Repeat the project revenue and route on every row. Save as UTF-8 comma-separated CSV with unchanged headers. Use whole rupees without separators. Maximum 3,000 rows and 2 MB. Import replaces the current data in this tab. Export before closing or resetting.</p>
+<p>Commercial is the original cost estimate. Budget is the approved spend. Actual is the incurred cost. Gross profit excludes unentered overhead, tax and finance costs. Portfolio margin divides total gross profit by total revenue. Overruns sum only positive actual minus budget differences per category and project. Review them before treating them as recoverable leakage.</p>
+<p>The simulator starts with an independent example. All calculations run locally in your browser. The downloadable HTML report includes the active dataset and can be printed to PDF.</p></details></main>
+<dialog id="modal"><button id="closeSim">Close simulator ×</button><iframe title="Delay simulator" sandbox="allow-scripts"></iframe></dialog>
+<script>/*MODEL*/</script><script>/*APP*/</script></html>

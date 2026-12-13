@@ -1,45 +1,173 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>FreightLens</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FreightLens · Margin review</title>
 <style>
-body{background:#edf3f4;color:#143249;font:16px system-ui;margin:6vh auto;padding:0 5%;max-width:840px}
-header{font-weight:bold;color:#05756c;letter-spacing:2px}h1{font-size:clamp(28px,5vw,46px);letter-spacing:-1px}
-main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
-form,section{background:white;padding:26px;border-radius:18px}section{background:#113249;color:white}
-input{display:block;box-sizing:border-box;width:100%;padding:9px;margin:5px 0 14px;border:1px solid #afc3ca;border-radius:7px;font:bold 18px system-ui;color:inherit}
-button{padding:10px;background:#b9f5db;border:0;border-radius:6px;color:#10394a;font-weight:bold;cursor:pointer}
-strong{display:block;font-size:36px;margin:6px 0 18px}p{line-height:1.5}hr{border:1px solid #426278}small{display:block;margin:18px 0}
-#options{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}#options button{overflow-wrap:anywhere;padding:16px 6px}#options .low{background:#ffdec4;color:#752f14}#options .active{box-shadow:inset 0 0 0 3px #143249}strong{overflow-wrap:anywhere}
+*{box-sizing:border-box}body{margin:0;background:#f2f5f8;color:#132e43;font:14px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#102c40;color:white}nav,main{width:min(1220px,94%);margin:auto}
+nav,.flex,.title{display:flex;align-items:center;gap:10px;flex-wrap:wrap}nav{min-height:68px;padding:10px 0}
+.logo{font-size:22px;letter-spacing:-1px;margin-right:auto;display:flex;align-items:center;gap:9px}
+button,select,input{font:inherit;color:inherit}button,select{cursor:pointer;border:1px solid #d6e1e7;border-radius:8px;background:white;padding:8px 13px;font-weight:600}
+button:hover{box-shadow:0 0 0 2px #51baa9}nav button{background:#1c3d53;border-color:#355166;color:white}.primary{color:#093640;background:#72e0c1;border-color:transparent}
+main{padding:26px 0 50px}.title{justify-content:space-between;margin-bottom:18px}h1,h2,p{margin:0}h1{font-size:28px;letter-spacing:-1px}h2{font-size:17px;letter-spacing:-.4px}small,.muted,summary{color:#526c80;font-size:13px}
+.grid,.cards{display:grid;gap:16px;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);margin-bottom:16px}.cards{grid-template-columns:repeat(4,minmax(0,1fr))}
+article,details{background:white;border:1px solid #dfe7ed;border-radius:14px;padding:20px;min-width:0;overflow-wrap:anywhere}
+.cards b{display:block;font-size:clamp(19px,2vw,30px);letter-spacing:-.8px;margin:5px 0}.cards article:first-child{background:#14394e;color:white}.cards article:first-child small{color:#bde3ec}
+.bad{color:#b74122}.good{color:#007567}.tag{padding:4px 9px;border-radius:6px;background:#e4f5f0;color:#076b61;font-size:12px;font-weight:650}
+.rank{width:100%;display:grid;grid-template-columns:38% 1fr 16%;gap:8px;align-items:center;text-align:left;padding:9px;border:1px solid transparent;margin-top:4px;font-size:13px}
+.rank small{display:block;font-weight:400;font-size:12px}.rank span:last-child{text-align:right}.selected{background:#eef9f7;border-color:#88cabc}
+.track{height:10px;background:#e7eef2;border-radius:4px;position:relative}.track i{display:block;height:100%;border-radius:4px;background:#0b9687}.track i.warn{background:#e47e52}.track em{position:absolute;top:-4px;height:18px;border-left:2px dashed #29465d}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap}th,td{padding:9px 7px;text-align:right;border-bottom:1px solid #e7edf0}th:first-child,td:first-child{text-align:left}th{font-weight:550;color:#506e80;background:#f5f8fa}tfoot{font-weight:bold}
+.note{padding:14px 16px;background:#eaf7f4;border-radius:10px;margin-top:16px;line-height:1.65}.note b{color:#006c61}details{margin-top:16px}summary{cursor:pointer;font-weight:bold}details p{margin-top:9px}
+dialog{border:none;border-radius:14px;width:min(960px,96vw);padding:14px}dialog::backdrop{background:#102c4099}iframe{border:none;width:100%;height:76vh}
+#msg{color:#b74122}#msg:not(:empty){padding:12px}#detail h2{margin-bottom:3px}#detail .scroll{margin-top:12px}#compare{margin-top:14px}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:100%}article{padding:14px}.logo{width:100%}nav{gap:6px}button,select{font-size:12px;padding:8px}.cards,.grid{gap:9px}.rank{grid-template-columns:40% 1fr 18%;padding:6px}h1{font-size:24px}}
+@media print{header,button,details,dialog{display:none}article{break-inside:avoid}.cards{grid-template-columns:repeat(2,1fr)}.scroll{overflow:visible}table{white-space:normal;font-size:10px}}
+.experiment{border-top:1px solid #d9e6ed;margin-top:10px;padding-top:12px;font-size:13px}.experiment label{font-weight:650}.experiment input{width:100%;accent-color:#008572;display:block;margin:10px 0}.experiment b{color:#007567}
+@media(max-width:550px){#detail .scroll:after,#compare:after{content:"Scroll horizontally for all columns →";display:block;color:#536a81;font-size:12px;margin-top:6px}}
 </style>
-<header>◩ FREIGHTLENS</header><h1>How much delay can this job absorb?</h1>
-<main><form onsubmit="return false">
-<label>Quoted revenue (₹)<input type=number value=500000></label>
-<label>Base trip cost (₹)<input type=number value=270000></label>
-<label>Extra cost per day (₹)<input type=number value=10000></label>
-<label>Delay in days<input type=number value=4></label>
-<label>Target gross margin (%)<input type=number value=40></label>
-<button type=reset>Reset example</button></form>
-<section aria-live=polite></section></main>
-<h2>Compare delays</h2><p>Select a scenario to see its recovery options. Orange marks margins below target.</p><div id="options"></div>
-<small>Fictional example · Whole rupees and full days · Flat daily costs · No data leaves this page</small>
-<script src=model.js></script><script>
-const form=document.querySelector('form'),panel=document.querySelector('section')
-const money=n=>'₹'+n.toLocaleString('en-IN',{maximumFractionDigits:2})
-function update(){
- const [r,b,c,d,t]=Array.from(form.querySelectorAll('input'),i=>i.valueAsNumber)
- const choices=document.querySelector("#options"); choices.replaceChildren()
- try{
- const q=quote(r,b,d,c,t)
- const start=Math.min(3646,Math.max(0,d-4))
- for(let day=start;day<start+5;day++){
-   const scenario=quote(r,b,day,c,t),button=document.createElement("button")
-   button.textContent=day+"d · "+scenario.margin.toFixed(2)+"%"
-   button.className=(scenario.gap?"low ":"")+(day===d?"active":"")
-   button.onclick=()=>{form.querySelectorAll("input")[3].valueAsNumber=day;update()}
-   choices.append(button)
- }
- panel.innerHTML='Projected gross profit<strong>'+money(q.profit)+'</strong>Gross margin<strong style="color:'+(q.gap?'#ffbb94':'#9af0cf')+'">'+q.margin.toFixed(2)+'%</strong><hr><p>'+(q.days<0?'Base trip already misses target.':q.days===Infinity?'Delay adds no cost.':'Maximum delay at target <b>'+q.days+' days</b>')+'</p><p>'+(q.gap?'Cut costs by <b>'+money(q.gap)+'</b> or raise the quote by <b>'+money(q.price-r)+'</b> to hit target.':'Target met at this delay.')+'</p><hr><p>Minimum quote at this delay<br><b>'+money(q.price)+'</b></p>'
- }catch{panel.textContent='Enter whole nonnegative amounts up to ₹10 crore, positive revenue, 0–3650 days and a target of 0–99%.'}
+<header><nav><b class="logo"><svg width="33" height="33" viewBox="0 0 32 32" aria-hidden="true"><path fill="#72e0c1" d="M2 5h28l-5 6H2zm0 9h20l-5 6H2zm0 9h12l-5 6H2z"/></svg>FreightLens</b>
+<button id="sim">Delay simulator</button><button id="load">Import CSV</button><input hidden id="file" type="file" accept=".csv"><button id="save">Export CSV</button><button class="primary" id="report">↓ Management report</button></nav></header>
+<main><div class="title"><div><h1>Portfolio performance</h1><small id="source"></small></div>
+<div class="flex"><label>Target margin <select id="goal"><option>20%</option><option>25%</option><option>30%</option><option>35%</option><option selected>40%</option><option>45%</option><option>50%</option></select></label>
+<button id="reset">Reset demo</button></div></div>
+<div role="alert" id="msg"></div><div id="kpis" class="cards"></div>
+<div class="grid"><article><h2>Gross margin by project</h2><small id="legend"></small><div id="bars"></div><div class="experiment"><label for="recovery" id="chosen"></label><input type="range" id="recovery" min="0" max="100" value="0"><div id="impact" aria-live="polite"></div></div></article><article id="detail" aria-live="polite"></article></div>
+<article><div class="title"><h2>Project comparison</h2><select aria-label="Sort projects" id="sort"><option value="margin">Lowest margin first</option><option value="profit">Highest profit first</option><option value="excess">Largest overruns first</option></select></div>
+<div class="scroll" id="compare"></div><div id="bridge" class="note"></div></article>
+<details><summary>CSV template, formulas and assumptions</summary>
+<p><button id="template">Download example CSV</button> Use one row per project and cost category. Repeat the project revenue and route on every row. Save as UTF-8 comma-separated CSV with unchanged headers. Use whole rupees without separators. Maximum 3,000 rows and 2 MB. Import replaces the current data in this tab. Export before closing or resetting.</p>
+<p>Commercial is the original cost estimate. Budget is the approved spend. Actual is the incurred cost. Gross profit excludes unentered overhead, tax and finance costs. Portfolio margin divides total gross profit by total revenue. Overruns sum only positive actual minus budget differences per category and project. Review them before treating them as recoverable leakage.</p>
+<p>The simulator starts with an independent example. All calculations run locally in your browser. The downloadable HTML report includes the active dataset and can be printed to PDF.</p></details></main>
+<dialog id="modal"><button id="closeSim">Close simulator ×</button><iframe title="Delay simulator" sandbox="allow-scripts"></iframe></dialog>
+<script>const header='Project,Route,Revenue,Category,Commercial,Budget,Actual'
+function parse(raw){
+ const lines=raw.replace(/^\ufeff/,'').trimEnd().split(/\r?\n/)
+ if(lines.shift()!==header||!lines.length||lines.length>3000) throw Error('Use the template header and 1–3,000 data rows.')
+ const jobs=new Map()
+ return lines.map((line,i)=>{
+  const fail=reason=>{throw Error('Row '+(i+2)+' · '+reason)}
+  const fields=[]
+  for(let pos=0;pos<=line.length;){
+   const match=/^(?:"((?:[^"]|"")*)"|([^",]*))(,|$)/.exec(line.slice(pos))
+   if(!match) fail('Check quotes and commas.')
+   fields.push((match[1]??match[2]).replaceAll('""','"').trim())
+   if(!match[3]) break
+   pos+=match[0].length
+  }
+  if(fields.length!==7) fail('Expected seven fields.')
+  const [id,route,r,category,...costs]=fields
+  if(![id,route,category].every(x=>/^[\p{L}\p{N}][\p{L}\p{N}\p{M} .,()/–_-]{0,55}$/u.test(x)))fail('Start each label with a letter or digit. Use simple names up to 56 characters.')
+  if(![r,...costs].every(x=>/^\d{1,9}$/.test(x))||!+r)fail('Use positive revenue and nonnegative costs in whole rupees, up to 9 digits.')
+  const key=id.toLowerCase()
+  if(!jobs.has(key))jobs.set(key,{id,route,r:+r,seen:new Set()})
+  const j=jobs.get(key)
+  if(j.id!==id||j.route!==route||j.r!==+r)fail('Route, project spelling and revenue must agree within a project.')
+  if(j.seen.has(category.toLowerCase()))fail('Duplicate project and category.')
+  j.seen.add(category.toLowerCase())
+  const [commercial,budget,actual]=costs.map(Number)
+  return {id,route,revenue:+r,category,commercial,budget,actual}
+ })
 }
-form.oninput=update
-form.onreset=()=>setTimeout(update,0)
-update()
+function csv(rows){
+ return [header,...rows.map(x=>[x.id,x.route,x.revenue,x.category,x.commercial,x.budget,x.actual].map(v=>typeof v==='string'?'"'+v+'"':v).join(','))].join('\r\n')
+}
+function summary(rows,target=40){
+ const groups=new Map()
+ for(const row of rows){
+  if(!groups.has(row.id))groups.set(row.id,[])
+  groups.get(row.id).push(row)
+ }
+ const sum=(list,key)=>list.reduce((n,x)=>n+x[key],0)
+ function metrics(list,revenue){
+  const commercial=sum(list,'commercial'),budget=sum(list,'budget'),actual=sum(list,'actual')
+  const profit=revenue-actual,variance=actual-budget
+  const excess=list.reduce((n,x)=>n+Math.max(0,x.actual-x.budget),0)
+  const short=Math.max(0,actual*100-revenue*(100-target))
+  return {commercial,budget,actual,revenue,profit,variance,excess,savings:excess-variance,margin:profit*100/revenue,gap:short/100,raise:Math.ceil(short/(100-target))}
+ }
+ const jobs=Array.from(groups.values(),list=>({...metrics(list,list[0].revenue),id:list[0].id,route:list[0].route,list})).sort((a,b)=>a.margin-b.margin)
+ return {...metrics(rows,sum(jobs,'revenue')),jobs}
+}
+if(typeof module!=='undefined')module.exports={parse,csv,summary}
+</script><script>const sample="Project,Route,Revenue,Category,Commercial,Budget,Actual\nFL-104,Pune – Surat,500000,Haulage,170000,165000,182000\nFL-104,Pune – Surat,500000,Permits,35000,32000,28000\nFL-104,Pune – Surat,500000,Detention,15000,12000,57000\nFL-104,Pune – Surat,500000,Handling,60000,61000,73000\nFL-105,Nashik – Kochi,800000,Haulage,340000,330000,325000\nFL-105,Nashik – Kochi,800000,Permits,40000,43000,39000\nFL-105,Nashik – Kochi,800000,Detention,25000,20000,25000\nFL-105,Nashik – Kochi,800000,Handling,75000,74000,71000\nFL-106,Mumbai – Indore,650000,Haulage,260000,255000,281000\nFL-106,Mumbai – Indore,650000,Permits,40000,35000,41000\nFL-106,Mumbai – Indore,650000,Detention,20000,18000,24000\nFL-106,Mumbai – Indore,650000,Handling,65000,65000,70000\nFL-107,Thane – Goa,400000,Haulage,150000,145000,135000\nFL-107,Thane – Goa,400000,Permits,20000,16000,14000\nFL-107,Thane – Goa,400000,Detention,10000,9000,5000\nFL-107,Thane – Goa,400000,Handling,45000,43000,42000\nFL-108,Chennai – Jaipur,950000,Haulage,370000,362000,386000\nFL-108,Chennai – Jaipur,950000,Permits,57000,54000,53000\nFL-108,Chennai – Jaipur,950000,Detention,36000,33000,49000\nFL-108,Chennai – Jaipur,950000,Handling,92000,87000,91500\n", simulator="\u003c!doctype html>\u003chtml lang=en>\u003cmeta charset=utf-8>\u003cmeta name=viewport content=\"width=device-width,initial-scale=1\">\u003ctitle>FreightLens\u003c/title>\n\u003cstyle>\nbody{background:#edf3f4;color:#143249;font:16px system-ui;margin:6vh auto;padding:0 5%;max-width:840px}\nheader{font-weight:bold;color:#05756c;letter-spacing:2px}h1{font-size:clamp(28px,5vw,46px);letter-spacing:-1px}\nmain{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}\nform,section{background:white;padding:26px;border-radius:18px}section{background:#113249;color:white}\ninput{display:block;box-sizing:border-box;width:100%;padding:9px;margin:5px 0 14px;border:1px solid #afc3ca;border-radius:7px;font:bold 18px system-ui;color:inherit}\nbutton{padding:10px;background:#b9f5db;border:0;border-radius:6px;color:#10394a;font-weight:bold;cursor:pointer}\nstrong{display:block;font-size:36px;margin:6px 0 18px}p{line-height:1.5}hr{border:1px solid #426278}small{display:block;margin:18px 0}\n#options{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}#options button{overflow-wrap:anywhere;padding:16px 6px}#options .low{background:#ffdec4;color:#752f14}#options .active{box-shadow:inset 0 0 0 3px #143249}strong{overflow-wrap:anywhere}\n\u003c/style>\n\u003cheader>◩ FREIGHTLENS\u003c/header>\u003ch1>How much delay can this job absorb?\u003c/h1>\n\u003cmain>\u003cform onsubmit=\"return false\">\n\u003clabel>Quoted revenue (₹)\u003cinput type=number value=500000>\u003c/label>\n\u003clabel>Base trip cost (₹)\u003cinput type=number value=270000>\u003c/label>\n\u003clabel>Extra cost per day (₹)\u003cinput type=number value=10000>\u003c/label>\n\u003clabel>Delay in days\u003cinput type=number value=4>\u003c/label>\n\u003clabel>Target gross margin (%)\u003cinput type=number value=40>\u003c/label>\n\u003cbutton type=reset>Reset example\u003c/button>\u003c/form>\n\u003csection aria-live=polite>\u003c/section>\u003c/main>\n\u003ch2>Compare delays\u003c/h2>\u003cp>Select a scenario to see its recovery options. Orange marks margins below target.\u003c/p>\u003cdiv id=\"options\">\u003c/div>\n\u003csmall>Fictional example · Whole rupees and full days · Flat daily costs · No data leaves this page\u003c/small>\n\u003cscript>function quote(revenue,base,delay,daily,target){\n  if (![revenue,base,delay,daily,target].every(n=>Number.isSafeInteger(n)&&n>=0&&n\u003c=1e8)||!revenue||target>=100||delay>3650) throw Error('Check inputs')\n  const cost=base+delay*daily, profit=revenue-cost\n  const headroom=revenue*(100-target)-base*100\n  return {profit,margin:profit*100/revenue,price:Math.ceil(cost*100/(100-target)),\n    days:headroom\u003c0?-1:daily?Math.floor(headroom/(100*daily)):Infinity,\n    gap:Math.max(0,(cost*100-revenue*(100-target))/100)}\n}\nif(typeof module!='undefined') module.exports=quote\n\u003c/script>\u003cscript>\nconst form=document.querySelector('form'),panel=document.querySelector('section')\nconst money=n=>'₹'+n.toLocaleString('en-IN',{maximumFractionDigits:2})\nfunction update(){\n const [r,b,c,d,t]=Array.from(form.querySelectorAll('input'),i=>i.valueAsNumber)\n const choices=document.querySelector(\"#options\"); choices.replaceChildren()\n try{\n const q=quote(r,b,d,c,t)\n const start=Math.min(3646,Math.max(0,d-4))\n for(let day=start;day\u003cstart+5;day++){\n   const scenario=quote(r,b,day,c,t),button=document.createElement(\"button\")\n   button.textContent=day+\"d · \"+scenario.margin.toFixed(2)+\"%\"\n   button.className=(scenario.gap?\"low \":\"\")+(day===d?\"active\":\"\")\n   button.onclick=()=>{form.querySelectorAll(\"input\")[3].valueAsNumber=day;update()}\n   choices.append(button)\n }\n panel.innerHTML='Projected gross profit\u003cstrong>'+money(q.profit)+'\u003c/strong>Gross margin\u003cstrong style=\"color:'+(q.gap?'#ffbb94':'#9af0cf')+'\">'+q.margin.toFixed(2)+'%\u003c/strong>\u003chr>\u003cp>'+(q.days\u003c0?'Base trip already misses target.':q.days===Infinity?'Delay adds no cost.':'Maximum delay at target \u003cb>'+q.days+' days\u003c/b>')+'\u003c/p>\u003cp>'+(q.gap?'Cut costs by \u003cb>'+money(q.gap)+'\u003c/b> or raise the quote by \u003cb>'+money(q.price-r)+'\u003c/b> to hit target.':'Target met at this delay.')+'\u003c/p>\u003chr>\u003cp>Minimum quote at this delay\u003cbr>\u003cb>'+money(q.price)+'\u003c/b>\u003c/p>'\n }catch{panel.textContent='Enter whole nonnegative amounts up to ₹10 crore, positive revenue, 0–3650 days and a target of 0–99%.'}\n}\nform.oninput=update\nform.onreset=()=>setTimeout(update,0)\nupdate()\n\u003c/script>\u003c/html>\n";
+const $=id=>document.getElementById(id)
+const money=n=>'₹'+n.toLocaleString('en-IN',{maximumFractionDigits:2})
+const pct=n=>n.toFixed(1)+'%'
+const delta=n=>'<span class="'+(n>0?'bad':'good')+'">'+(n>0?'+':'')+money(n)+'</span>'
+let rows=parse(sample),target=40,selected,totals,source='Fictional demo',ordered
+function table(head,body,foot){
+ const line=(cells,tag='td')=>'<tr>'+cells.map(x=>'<'+tag+'>'+x+'</'+tag+'>').join('')+'</tr>'
+ return '<table><thead>'+line(head,'th')+'</thead><tbody>'+body.map(x=>line(x)).join('')+'</tbody>'+(foot?'<tfoot>'+line(foot)+'</tfoot>':'')+'</table>'
+}
+function comparison(print=false){
+ return table(['Project','Route','Revenue','Budget','Actual','Gross profit','Margin','Overruns'],ordered.map(j=>[print?j.id:'<button data-job="'+j.id+'">'+j.id+'</button>',j.route,money(j.revenue),money(j.budget),money(j.actual),money(j.profit),'<b class="'+(j.gap?'bad':'good')+'">'+pct(j.margin)+'</b>',money(j.excess)]))
+}
+function breakdown(j){
+ const cells=x=>[money(x.commercial),money(x.budget),money(x.actual),delta(x.actual-x.budget)]
+ const worst=j.list.slice().sort((a,b)=>(b.actual-b.budget)-(a.actual-a.budget))[0]
+ const excess=worst.actual-worst.budget
+ const advice=excess>0?'Review <b>'+worst.category+'</b> first. It accounts for '+money(excess)+' of '+money(j.excess)+' in overruns. '+(j.gap?'Reversing that variance alone would '+(j.gap>excess?'leave a '+money(j.gap-excess)+' cost gap.':'restore the target margin.'):'Check the invoice against the approved scope.'):'No category exceeds budget.'
+ return '<h2>'+j.id+' · '+j.route+'</h2><small>'+money(j.revenue)+' revenue &nbsp; / &nbsp; '+pct(j.margin)+' gross margin</small><div class="scroll">'+table(['Cost','Commercial','Budget','Actual','vs budget'],j.list.map(x=>[x.category,...cells(x)]),['Total',...cells(j)])+'</div><div class="note"><b>'+(j.gap?'To reach '+target+'%':'Target met')+'</b> '+(j.gap?' · Cut costs by '+money(j.gap)+' or increase the quote by '+money(j.raise)+' at unchanged cost.':' · '+money(j.profit)+' gross profit.')+'<br>'+advice+'</div>'
+}
+function pick(id){
+ selected=id
+ const j=totals.jobs.find(x=>x.id===id)
+ $('detail').innerHTML=breakdown(j)
+ const slider=$('recovery')
+ slider.disabled=!j.excess
+ slider.value=j.excess?50:0
+ slider.oninput=()=>{
+  const saved=Math.round(j.excess*Number(slider.value)/100)
+  const remaining=Math.max(0,j.gap-saved)
+  $('chosen').textContent=j.id+' · What if you recover '+slider.value+'% of overruns?'
+  $('impact').innerHTML=j.excess?'<b>'+money(saved)+' saved → '+pct((j.profit+saved)*100/j.revenue)+' margin</b> · '+(remaining?money(remaining)+' still needed':'Target met')+'<br>Portfolio margin would be '+pct((totals.profit+saved)*100/totals.revenue)+'. Actuals stay unchanged.':'No overruns to recover. Review pricing if below target.'
+ }
+ slider.oninput()
+ document.querySelectorAll('.rank').forEach(b=>{b.classList.toggle('selected',b.dataset.job===id);b.setAttribute('aria-pressed',String(b.dataset.job===id))})
+}
+function render(){
+ const s=totals=summary(rows,target)
+ ordered=s.jobs.slice()
+ const key=$('sort').value
+ if(key!=='margin')ordered.sort((a,b)=>b[key]-a[key])
+ $('source').textContent=source+'   /   '+s.jobs.length+' projects   /   INR · Session only'
+ const card=(title,value,sub,cls='')=>'<article>'+title+'<b class="'+cls+'">'+value+'</b><small>'+sub+'</small></article>'
+ $('kpis').innerHTML=card('Total revenue',money(s.revenue),s.jobs.length+' distinct projects')+card('Gross profit',money(s.profit),money(s.actual)+' actual cost')+card('Weighted margin',pct(s.margin),s.jobs.filter(j=>j.gap).length+' below '+target+'% target',s.gap?'bad':'good')+card('Potential leakage',money(s.excess),'Before category savings',s.excess?'bad':'good')
+ const max=Math.max(target,...s.jobs.map(j=>j.margin),50)
+ $('legend').textContent='Select a row to inspect costs. Dashed line = '+target+'% target. Losses show zero bar length.'
+ $('bars').innerHTML=s.jobs.map(j=>'<button class="rank" data-job="'+j.id+'"><span>'+j.id+'<small>'+j.route+'</small></span><span class="track"><i class="'+(j.gap?'warn':'')+'" style="width:'+Math.max(0,j.margin)*100/max+'%"></i><em style="left:'+target*100/max+'%"></em></span><span class="'+(j.gap?'bad':'good')+'">'+pct(j.margin)+'</span></button>').join('')
+ $('compare').innerHTML=comparison()
+ $('bridge').innerHTML='<b>Cost reconciliation</b> · '+money(s.commercial)+' commercial estimate → '+money(s.budget)+' budget → '+money(s.actual)+' actual.<br>'+money(s.excess)+' overruns less '+money(s.savings)+' savings = '+money(Math.abs(s.variance))+(s.variance>0?' over budget.':s.variance<0?' under budget.':' net variance.')+' Validate scope changes before claiming savings.'
+ pick(selected||s.jobs[0].id)
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-job]')
+ if(b){pick(b.dataset.job);if(!b.classList.contains('rank')||innerWidth<=900)$('detail').scrollIntoView({block:'center'})}
+})
+$('goal').onchange=()=>{target=parseInt($('goal').value);render()}
+$('sort').onchange=render
+$('load').onclick=()=>$('file').click()
+$('file').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return
+ try{
+  if(f.size>2000000)throw Error('File exceeds 2 MB.')
+  const next=parse(await f.text())
+  rows=next;source='Imported CSV';selected=null;$('msg').textContent='';render()
+ }catch(err){$('msg').textContent=err.message+' Current data retained.'}
+ e.target.value=''
+}
+$('reset').onclick=()=>{rows=parse(sample);source='Fictional demo';selected=null;target=40;$('goal').value='40%';$('sort').value='margin';$('msg').textContent='';render()}
+function download(name,content,type){
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+$('save').onclick=()=>download('FreightLens.csv','\ufeff'+csv(rows),'text/csv;charset=utf-8')
+$('template').onclick=()=>download('Template.csv','\ufeff'+sample,'text/csv;charset=utf-8')
+$('report').onclick=()=>{
+ const html='<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FreightLens review</title><style>'+document.querySelector('style').textContent+'</style><main><h1>FreightLens · Management review</h1><p>'+source+' · '+new Date().toLocaleDateString('en-IN')+' · Target '+target+'%</p><div class="cards">'+$('kpis').innerHTML+'</div><article><h2>Project comparison</h2><div class="scroll">'+comparison(true)+'</div><div class="note">'+$('bridge').innerHTML+'</div></article>'+ordered.map(j=>'<article>'+breakdown(j)+'</article>').join('')+'<p>Margin = gross profit / revenue. Potential leakage sums category overruns before savings. Recovery figures assume unchanged scope and are alternatives. Reports exclude costs absent from the data.</p></main>'
+ download('FreightLens-review.html',html,'text/html;charset=utf-8')
+}
+$('sim').onclick=()=>{document.querySelector('iframe').srcdoc=simulator;$('modal').showModal()}
+$('closeSim').onclick=()=>$('modal').close()
+render()
 </script></html>
