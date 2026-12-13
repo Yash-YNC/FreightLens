@@ -1,0 +1,16 @@
+name: FreightLens checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node test.js && node ui-test.js
+      - run: |
+          python -m venv "$RUNNER_TEMP/browser"
+          source "$RUNNER_TEMP/browser/bin/activate"
+          pip install playwright==1.51.0
+          python -m playwright install --with-deps chromium
+          python browser_test.py
