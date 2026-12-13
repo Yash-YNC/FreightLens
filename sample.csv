@@ -1,0 +1,21 @@
+Project,Route,Revenue,Category,Commercial,Budget,Actual
+FL-104,Pune – Surat,500000,Haulage,170000,165000,182000
+FL-104,Pune – Surat,500000,Permits,35000,32000,28000
+FL-104,Pune – Surat,500000,Detention,15000,12000,57000
+FL-104,Pune – Surat,500000,Handling,60000,61000,73000
+FL-105,Nashik – Kochi,800000,Haulage,340000,330000,325000
+FL-105,Nashik – Kochi,800000,Permits,40000,43000,39000
+FL-105,Nashik – Kochi,800000,Detention,25000,20000,25000
+FL-105,Nashik – Kochi,800000,Handling,75000,74000,71000
+FL-106,Mumbai – Indore,650000,Haulage,260000,255000,281000
+FL-106,Mumbai – Indore,650000,Permits,40000,35000,41000
+FL-106,Mumbai – Indore,650000,Detention,20000,18000,24000
+FL-106,Mumbai – Indore,650000,Handling,65000,65000,70000
+FL-107,Thane – Goa,400000,Haulage,150000,145000,135000
+FL-107,Thane – Goa,400000,Permits,20000,16000,14000
+FL-107,Thane – Goa,400000,Detention,10000,9000,5000
+FL-107,Thane – Goa,400000,Handling,45000,43000,42000
+FL-108,Chennai – Jaipur,950000,Haulage,370000,362000,386000
+FL-108,Chennai – Jaipur,950000,Permits,57000,54000,53000
+FL-108,Chennai – Jaipur,950000,Detention,36000,33000,49000
+FL-108,Chennai – Jaipur,950000,Handling,92000,87000,91500
