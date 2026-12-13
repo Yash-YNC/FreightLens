@@ -1,0 +1,17 @@
+const a=require('node:assert/strict'),{parse,summary,csv}=require('./portfolio')
+const header='Project,Route,Revenue,Category,Commercial,Budget,Actual'
+const rows=header+'\nA,"Pune, West",100,Fuel,35,30,40\nA,"Pune, West",100,Tolls,40,40,20\nB,Goa,300,Fuel,220,200,240'
+const data=parse(rows),s=summary(data)
+a.equal(s.revenue,400)
+a.equal(s.margin,25)
+a.equal(s.excess,50)
+a.equal(s.variance,30)
+a.equal(s.commercial,295)
+a.equal(s.savings,20)
+a.equal(s.jobs[0].id,'B')
+a.equal(s.jobs[0].gap,60)
+a.equal(s.jobs[0].raise,100)
+a.equal(s.jobs[1].gap,0)
+a.deepEqual(parse(csv(data)),data)
+for(const bad of [rows+'\nB,Goa,300,Fuel,1,1,1',rows.replace('Tolls','fuel'),rows.replace('Goa','=9'),rows.replace('300','0'),rows.replace('300','-5'),rows.replace('300',''),rows.replace('300','3e5'),rows.replace('100,Tolls','90,Tolls'),header,rows+'"'])a.throws(()=>parse(bad))
+console.log('21 portfolio checks passed')
