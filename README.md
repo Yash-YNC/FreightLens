@@ -15,3 +15,10 @@ flowchart TD
  E --> F
 ```
 Minimum quote equals cost divided by one minus target fraction, rounded up to a whole rupee. The model assumes constant daily costs and excludes tax and financing. Fictional figures only. This is a new build with tests written before the model. No Shop Ledger fixes are claimed.
+
+## Run and review
+Download the source ZIP from the release, extract the entire folder and open index.html in Edge, Firefox or Chrome. Keep model.js beside it. No account or server required. Use the scenario buttons to compare the selected delay with up to four earlier days. The first five days appear for small delays. Orange indicates a shortfall.
+
+For model and interface logic checks run `node test.js` and `node ui-test.js` with Node 20 or later. For browser tests install Python 3.11+, run `python -m pip install playwright==1.51.0`, then `python -m playwright install chromium` and `python browser_test.py`. See CODEX.md for development evidence and test limitations.
+
+The displayed percentages are rounded. Shortfalls use unrounded values. The app has no storage, external API or embedded AI. Reloading restores sample inputs.
