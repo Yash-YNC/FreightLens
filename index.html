@@ -1,0 +1,34 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>FreightLens</title>
+<style>
+body{background:#edf3f4;color:#143249;font:16px system-ui;margin:6vh auto;padding:0 5%;max-width:840px}
+header{font-weight:bold;color:#05756c;letter-spacing:2px}h1{font-size:clamp(28px,5vw,46px);letter-spacing:-1px}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+form,section{background:white;padding:26px;border-radius:18px}section{background:#113249;color:white}
+input{display:block;box-sizing:border-box;width:100%;padding:9px;margin:5px 0 14px;border:1px solid #afc3ca;border-radius:7px;font:bold 18px system-ui;color:inherit}
+button{padding:10px;background:#b9f5db;border:0;border-radius:6px;color:#10394a;font-weight:bold;cursor:pointer}
+strong{display:block;font-size:36px;margin:6px 0 18px}p{line-height:1.5}hr{border:1px solid #426278}small{display:block;margin:18px 0}
+</style>
+<header>◩ FREIGHTLENS</header><h1>How much delay can this job absorb?</h1>
+<main><form onsubmit="return false">
+<label>Quoted revenue (₹)<input type=number value=500000></label>
+<label>Base trip cost (₹)<input type=number value=270000></label>
+<label>Extra cost per day (₹)<input type=number value=10000></label>
+<label>Delay in days<input type=number value=4></label>
+<label>Target gross margin (%)<input type=number value=40></label>
+<button type=reset>Reset example</button></form>
+<section aria-live=polite></section></main>
+<small>Fictional example · Whole rupees and full days · Flat daily costs · No data leaves this page</small>
+<script src=model.js></script><script>
+const form=document.querySelector('form'),panel=document.querySelector('section')
+const money=n=>'₹'+n.toLocaleString('en-IN',{maximumFractionDigits:2})
+function update(){
+ const [r,b,c,d,t]=Array.from(form.querySelectorAll('input'),i=>i.valueAsNumber)
+ try{
+ const q=quote(r,b,d,c,t)
+ panel.innerHTML='Projected gross profit<strong>'+money(q.profit)+'</strong>Gross margin<strong style="color:'+(q.gap?'#ffbb94':'#9af0cf')+'">'+q.margin.toFixed(2)+'%</strong><hr><p>'+(q.days<0?'Base trip already misses target.':q.days===Infinity?'Delay adds no cost.':'Maximum delay at target <b>'+q.days+' days</b>')+'</p><p>'+(q.gap?'Cut costs by <b>'+money(q.gap)+'</b> or raise the quote by <b>'+money(q.price-r)+'</b> to hit target.':'Target met at this delay.')+'</p><hr><p>Minimum quote at this delay<br><b>'+money(q.price)+'</b></p>'
+ }catch{panel.textContent='Enter whole nonnegative amounts up to ₹10 crore, positive revenue, 0–3650 days and a target of 0–99%.'}
+}
+form.oninput=update
+form.onreset=()=>setTimeout(update,0)
+update()
+</script></html>
